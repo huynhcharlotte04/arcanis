@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getModuleById } from "@/data/modules-registry";
+import { getDocumentCenterIntro } from "@/lib/deliverable";
 import { getDocumentsForMission, groupDocumentsByCategory } from "@/lib/documents";
 import { getMandateById } from "@/lib/mandates";
 import { emptyConsultantSession, loadConsultantSession } from "@/lib/storage";
@@ -38,9 +39,7 @@ export function DocumentCenter() {
           {missionLabel} / {scopeTag}
         </p>
         <p className="mt-2 text-sm leading-6 text-mist">
-          Documents ouverts pour le mandat {mandate.sector} : certains sont
-          propres à votre domaine, d&apos;autres sont transversaux et
-          couvrent les 4 domaines à titre de contexte.
+          {getDocumentCenterIntro(activeModule.deliverableType, mandate)}
         </p>
       </div>
 

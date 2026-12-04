@@ -2,9 +2,10 @@ import type { DeliverableType, Mandate } from "@/lib/types";
 
 // Cadrage d'affichage selon le type de livrable du module.
 // La branche "restitution-comex" reproduit à l'identique les textes existants
-// du module "Autres référentiels" (aucune regression). "cartographie-annotee"
-// fournit le cadrage "revue de direction" de QSEAL13. "plan-action" fournit le
-// cadrage "comité de conformité" du module Veille réglementaire.
+// du module "Autres référentiels" (aucune regression). "trajectoire-bpm"
+// fournit le cadrage "COMEX" de QSEAL13 (exercice final : 6 étapes du cycle
+// BPM, 5 entreprises indépendantes, grille d'évaluation du cours). "plan-action"
+// fournit le cadrage "comité de conformité" du module Veille réglementaire.
 // "cartographie-parties-prenantes" fournit le cadrage "comité de direction"
 // du module QSEAL11.
 
@@ -40,8 +41,8 @@ export type RestitutionFraming = {
 // Instance devant laquelle le cabinet intervient, et phrase d'intro associée
 // (utilisées avant même la sélection d'un mandat, ex. écran "Rejoindre").
 export function getAudienceSuffix(type: DeliverableType): string {
-  if (type === "cartographie-annotee") {
-    return "Revue de direction";
+  if (type === "trajectoire-bpm") {
+    return "COMEX";
   }
 
   if (type === "plan-action") {
@@ -56,8 +57,8 @@ export function getAudienceSuffix(type: DeliverableType): string {
 }
 
 export function getAudienceIntro(type: DeliverableType): string {
-  if (type === "cartographie-annotee") {
-    return "Vous intervenez en revue de direction.";
+  if (type === "trajectoire-bpm") {
+    return "Vous intervenez pour le COMEX.";
   }
 
   if (type === "plan-action") {
@@ -75,14 +76,15 @@ export function getLetterFraming(
   type: DeliverableType,
   mandate: Mandate
 ): LetterFraming {
-  if (type === "cartographie-annotee") {
+  if (type === "trajectoire-bpm") {
+    const companyName = mandate.company?.name ?? "Votre entreprise cliente";
     return {
       audienceSuffix: getAudienceSuffix(type),
-      context: `La direction de Montrel Industries engage la structuration de son management par les processus, à la suite d'une hausse des réclamations sur le traitement des commandes. Votre équipe cartographie le processus ${mandate.sector}, identifie ses points de rupture et propose un plan d'indicateurs.`,
-      scope: `Le processus ${mandate.sector} constitue le périmètre confié à votre équipe. Il s'agit de le cartographier tel qu'il fonctionne réellement, sans en sortir, mais en regardant ses interfaces amont et aval.`,
+      context: `${companyName} évolue dans le secteur ${mandate.sector}. La direction a mandaté votre cabinet pour instaurer une démarche de management par les processus (BPM) sur le processus confié ci-dessous, jamais mesuré à ce jour, et attend une trajectoire complète, du diagnostic à la gouvernance.`,
+      scope: `Le périmètre de votre mission est le processus confié à votre équipe. Il s'agit d'y appliquer les six étapes du cycle BPM : modélisation, analyse, design, mesure, technologie et transformation, organisation orientée processus.`,
       mandateLine: mandate.title,
-      expectationsLabel: "Attentes de la revue de direction",
-      presentationLabel: "Restitution en revue de direction"
+      expectationsLabel: "Attentes du COMEX",
+      presentationLabel: "Restitution devant le COMEX"
     };
   }
 
@@ -120,13 +122,13 @@ export function getLetterFraming(
 }
 
 export function getDossierFraming(type: DeliverableType): DossierFraming {
-  if (type === "cartographie-annotee") {
+  if (type === "trajectoire-bpm") {
     return {
-      strategicObjective: "Structurer le management par les processus",
-      targetsLabel: "Processus cibles",
-      missionContext: "Restitution attendue en revue de direction aujourd'hui à 16h30",
+      strategicObjective: "Instaurer un management par les processus (BPM) sur le processus confié",
+      targetsLabel: "Secteurs des 5 entreprises de la mission (une par cabinet)",
+      missionContext: "Restitution attendue devant le COMEX aujourd'hui à 16h30",
       stakeLabel: "Enjeu direction",
-      stakeValue: "Réduire les réclamations en embarquant les pilotes de processus",
+      stakeValue: "Transformer un processus jamais mesuré en processus piloté, mesuré et porté par une gouvernance claire",
       frameworkLabel: "Cadre"
     };
   }
@@ -163,20 +165,43 @@ export function getDossierFraming(type: DeliverableType): DossierFraming {
   };
 }
 
+// Texte d'intro du centre documentaire : "restitution-comex" et "plan-action"
+// répartissent des documents transversaux entre domaines/référentiels (les
+// autres cabinets restent une référence utile) ; "trajectoire-bpm" et
+// "cartographie-parties-prenantes" scopent entièrement les documents par
+// entreprise cliente, sans aucun document transversal hors le tronc commun.
+export function getDocumentCenterIntro(type: DeliverableType, mandate: Mandate): string {
+  if (type === "trajectoire-bpm") {
+    const companyName = mandate.company?.name ?? "votre entreprise cliente";
+    return `Documents ouverts pour le mandat ${companyName} (${mandate.sector}) : propres à cette entreprise, hors le tronc commun partagé par les 5 cabinets.`;
+  }
+
+  if (type === "cartographie-parties-prenantes") {
+    const companyName = mandate.company?.name ?? "votre client";
+    return `Documents ouverts pour le mandat ${companyName} (${mandate.sector}) : propres à cette entreprise, hors le tronc commun partagé par les cabinets.`;
+  }
+
+  if (type === "plan-action") {
+    return `Documents ouverts pour le mandat ${mandate.sector} : certains sont propres à votre domaine, d'autres sont transversaux et couvrent les autres domaines de veille à titre de contexte.`;
+  }
+
+  return `Documents ouverts pour le mandat ${mandate.sector} : certains sont propres à votre domaine, d'autres sont transversaux et couvrent les autres référentiels à titre de contexte.`;
+}
+
 export function getRestitutionFraming(type: DeliverableType): RestitutionFraming {
-  if (type === "cartographie-annotee") {
+  if (type === "trajectoire-bpm") {
     return {
-      navLabel: "Revue",
-      pageTitle: "Face à la revue de direction",
+      navLabel: "COMEX",
+      pageTitle: "Face au COMEX",
       pageSubtitle:
-        "Votre équipe prépare maintenant sa cartographie de processus annotée et son plan d'indicateurs.",
-      expectationsTitle: "La revue de direction attend",
-      panelEyebrow: "Restitution en revue de direction",
+        "Votre équipe prépare maintenant sa trajectoire BPM complète : diagnostic, processus cible, mesure, gouvernance et conduite du changement.",
+      expectationsTitle: "Le COMEX attend",
+      panelEyebrow: "Restitution devant le COMEX",
       panelTitle: "Préparation hors plateforme",
       panelBody:
-        "Votre équipe prépare sa cartographie de processus annotée, son plan d'indicateurs et ses leviers de mobilisation en autonomie. ARCANIS fournit le contexte professionnel, pas le livrable.",
+        "Votre équipe construit sa trajectoire BPM à partir des six étapes du cycle (modélisation, analyse, design, mesure, technologie et transformation, organisation) et prépare sa restitution en autonomie. ARCANIS fournit le contexte professionnel et les données, pas le livrable.",
       panelNote:
-        "Une cartographie techniquement juste pourra être challengée si elle ignore les interfaces, les réclamations réelles ou l'adhésion des pilotes."
+        "Une trajectoire techniquement juste pourra être challengée si le diagnostic reste descriptif, si le processus cible n'est pas chiffré, ou si la gouvernance et la conduite du changement sont négligées."
     };
   }
 
