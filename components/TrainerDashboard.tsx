@@ -140,7 +140,7 @@ export function TrainerDashboard() {
             </span>
             <p className="mt-3 w-full rounded-md border border-inkline bg-obsidian/40 px-4 py-3 text-porcelain">
               {hasPerMandateCompanies
-                ? "4 entreprises indépendantes (une par cabinet)"
+                ? `${mandates.length} entreprises indépendantes (une par cabinet)`
                 : selectedModule.company.name}
             </p>
             <span className="mt-2 block text-xs leading-6 text-mist">

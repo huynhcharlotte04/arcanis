@@ -12,5 +12,5 @@ export const qseal13BpmModule: SimulationModule = {
   mandates,
   simulation,
   documentBasePath: "/documents/qseal13-bpm",
-  deliverableType: "cartographie-annotee"
+  deliverableType: "trajectoire-bpm"
 };

@@ -143,7 +143,7 @@ export type SimulationData = {
 
 export type DeliverableType =
   | "restitution-comex"
-  | "cartographie-annotee"
+  | "trajectoire-bpm"
   | "plan-action"
   | "cartographie-parties-prenantes";
 
